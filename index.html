@@ -1,13 +1,396 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Tugas 1 - Website Utama</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syahrul Adriansyah – Tugas Pengembangan Aplikasi Web</title>
+<meta name="description" content="Kumpulan tugas mata kuliah Pengembangan Aplikasi Web oleh Syahrul Adriansyah.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6F50'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F7F3;
+    --ink: #12261E;
+    --muted: #4C6258;
+    --line: #C9D6CD;
+    --green: #1F6F50;
+    --green-ink: #FFFFFF;
+    --block: #BFE3D0;
+    --hover: #E7F0EA;
+    --focus: #B5780A;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1A14;
+      --ink: #E7F1EA;
+      --muted: #9DB5A8;
+      --line: #2A3F34;
+      --green: #5CC79A;
+      --green-ink: #08130E;
+      --block: #1F4A38;
+      --hover: #15271E;
+      --focus: #F2C14E;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Kepala halaman dengan logo kampus dan prodi */
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .logos {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .logo-chip {
+    display: grid;
+    place-items: center;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #FFFFFF;
+  }
+  .logo-chip img {
+    display: block;
+    height: 64px;
+    width: auto;
+  }
+  .masthead-text strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .masthead-text span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  a { color: inherit; }
+  a:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+    padding: 3.5rem 0 3.5rem;
+  }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.8rem, 9vw, 5.6rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    margin: 0 0 2rem;
+    max-width: 34rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    font-weight: 700;
+    line-height: 1.65;
+    text-decoration: none;
+    transition: box-shadow 150ms ease;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--green-ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn:hover { box-shadow: 0 0 0 4px var(--block); }
+
+  /* Foto dengan blok warna solid di belakangnya */
+  .portrait {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--block);
+    box-shadow: 14px 14px 0 var(--green);
+  }
+  .portrait .initials {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Pemilih tugas */
+  .picker {
+    padding: 2.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 1.2rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .picker label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: stretch;
+  }
+  .select-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 440px;
+  }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  select {
+    width: 100%;
+    padding: 0.8rem 3rem 0.8rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.65;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .preview {
+    margin-top: 1.8rem;
+    padding-left: 1.1rem;
+    border-left: 4px solid var(--green);
+  }
+  .preview h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .preview p {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--muted);
+  }
+
+  .daftar-biasa a { font-weight: 700; }
+
+  footer {
+    margin-top: 4rem;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* Layar kecil */
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+      padding: 2.5rem 0 2.5rem;
+    }
+    .portrait {
+      order: -1;
+      width: 210px;
+      justify-self: start;
+    }
+    .portrait .initials { font-size: 3.2rem; }
+    .select-wrap { max-width: none; }
+    .picker-row .btn { text-align: center; flex: 1 1 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
 </head>
 <body>
-    <h1>Selamat Datang di Website Syahrul Adriansyah</h1>
-    <p>Silakan klik link di bawah ini untuk menuju ke Tugas 2:</p>
-    
-    <a href="Profil/" style="font-size: 18px; font-weight: bold;">👉 Lihat Halaman Profil Saya</a>
+  <div class="wrap">
+    <div class="masthead">
+      <div class="logos">
+        <span class="logo-chip"><img src="logo-uin.png" alt="Logo UIN Sunan Gunung Djati Bandung" width="45" height="64"></span>
+        <span class="logo-chip"><img src="logo-informatika.png" alt="Logo Teknik Informatika" width="64" height="64"></span>
+      </div>
+      <div class="masthead-text">
+        <strong>Teknik Informatika</strong>
+        <span>UIN Sunan Gunung Djati Bandung</span>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>Syahrul<br>Adriansyah</h1>
+        <p class="lead">Halaman ini mengumpulkan tugas mata kuliah Pengembangan Aplikasi Web. Pilih pertemuan di bawah untuk melihat tugasnya.</p>
+        <div class="actions">
+          <!-- Ubah "Profil/" jika file profil Anda bernama lain, misalnya "Profil/profil.html" -->
+          <a class="btn btn-primary" href="Profil/">Lihat profil saya</a>
+          <a class="btn btn-ghost" href="https://github.com/1247050038-Syahruluinsgd/Syahrul-Adriansyah-Pengembangan-Aplikasi-Web" target="_blank" rel="noopener">Kode di GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <span class="initials" aria-hidden="true">SA</span>
+        <img src="foto-uin.jpg" alt="Syahrul Adriansyah berfoto di depan tugu logo UIN Sunan Gunung Djati Bandung" width="960" height="1280" onerror="this.remove()">
+      </figure>
+    </header>
+
+    <main>
+      <section class="picker" aria-labelledby="judul-tugas">
+        <h2 id="judul-tugas">Pilih tugas</h2>
+
+        <label for="pertemuan">Tugas pertemuan</label>
+        <div class="picker-row">
+          <div class="select-wrap">
+            <select id="pertemuan"></select>
+          </div>
+          <a id="buka" class="btn btn-primary" href="#">Buka tugas</a>
+        </div>
+
+        <div class="preview" aria-live="polite">
+          <h3 id="pv-judul"></h3>
+          <p id="pv-desc"></p>
+        </div>
+
+        <!-- Cadangan jika JavaScript dimatikan -->
+        <noscript>
+          <ul class="daftar-biasa">
+            <li><a href="Profil/">Pertemuan 2 – Halaman profil</a></li>
+            <li><a href="tugas-6/">Pertemuan 6 – Daftar Tugas Kuliah</a></li>
+          </ul>
+        </noscript>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Syahrul Adriansyah
+    </footer>
+  </div>
+
+<script>
+  // ===== DAFTAR TUGAS =====
+  // Untuk menambah tugas baru, tambahkan satu baris di bawah ini.
+  // "url" adalah nama folder tugas di repository (diakhiri tanda /).
+  const TUGAS = [
+    {
+      pertemuan: 2,
+      judul: "Halaman profil",
+      deskripsi: "Halaman profil pribadi saya.",
+      url: "Profil/"
+    },
+    {
+      pertemuan: 6,
+      judul: "Daftar Tugas Kuliah",
+      deskripsi: "Aplikasi pencatat tugas kuliah dengan fitur tambah, edit, hapus, filter, prioritas, dan statistik. Dibuat dengan TypeScript dan Vite.",
+      url: "tugas-6/"
+    }
+    // Contoh tugas berikutnya (hapus tanda // di awal baris untuk mengaktifkan):
+    // , { pertemuan: 7, judul: "Judul tugas", deskripsi: "Penjelasan singkat.", url: "tugas-7/" }
+  ];
+
+  const pilih = document.getElementById("pertemuan");
+  const tombol = document.getElementById("buka");
+  const judul = document.getElementById("pv-judul");
+  const desk = document.getElementById("pv-desc");
+
+  const urut = TUGAS.slice().sort((a, b) => a.pertemuan - b.pertemuan);
+
+  urut.forEach((t, i) => {
+    const opsi = document.createElement("option");
+    opsi.value = String(i);
+    opsi.textContent = "Pertemuan " + t.pertemuan + " – " + t.judul;
+    pilih.appendChild(opsi);
+  });
+
+  function tampilkan() {
+    const t = urut[Number(pilih.value)];
+    if (!t) return;
+    judul.textContent = "Pertemuan " + t.pertemuan + ": " + t.judul;
+    desk.textContent = t.deskripsi;
+    tombol.href = t.url;
+  }
+
+  // Tugas terbaru dipilih lebih dulu
+  pilih.value = String(urut.length - 1);
+  pilih.addEventListener("change", tampilkan);
+  tampilkan();
+</script>
 </body>
 </html>
