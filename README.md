@@ -1,4 +1,5 @@
 Judul Versi B
+Judul Versi A
 # Daftar Tugas Kuliah
 
 Aplikasi pengelola tugas kuliah (TypeScript + Vite) untuk Tugas Pertemuan 6, Pengembangan Aplikasi Web.
