@@ -1,69 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daftar Tugas Kuliah</title>
-  </head>
-  <body>
-    <main id="app">
-      <header class="hero">
-        <h1 id="app-title"></h1>
-        <p id="app-meta"></p>
-      </header>
-
-      <section class="stats">
-        <div class="stat"><span id="stat-total">0</span><small>Total</small></div>
-        <div class="stat"><span id="stat-belum">0</span><small>Belum Selesai</small></div>
-        <div class="stat"><span id="stat-selesai">0</span><small>Selesai</small></div>
-        <div class="progress"><div id="progress-bar"></div></div>
-      </section>
-
-      <form id="task-form" class="card">
-        <input id="title" placeholder="Judul tugas" required />
-        <input id="course" placeholder="Mata kuliah" required />
-        <input id="deadline" type="date" required />
-        <select id="priority">
-          <option>Rendah</option>
-          <option selected>Sedang</option>
-          <option>Tinggi</option>
-        </select>
-        <button type="submit" id="submit-btn" class="btn">Tambah</button>
-        <button type="button" id="cancel-btn" class="btn ghost" hidden>Batal</button>
-      </form>
-
-      <nav id="filters" class="filters"></nav>
-      <ul id="task-list"></ul>
-      <p id="empty" class="empty" hidden>Belum ada tugas.</p>
-
-      <section class="docs card">
-        <h2>Penjelasan Teknis</h2>
-        <details open>
-          <summary>Git &amp; GitHub</summary>
-          <p>Git mencatat riwayat perubahan (commit). Branch memisahkan pekerjaan tiap fitur, merge menggabungkannya ke branch utama, dan merge conflict diselesaikan manual saat dua branch mengubah baris yang sama. GitHub menyimpan repository online dan menyediakan Pull Request untuk meninjau perubahan sebelum merge. File .gitignore mencegah node_modules dan .env ikut terunggah.</p>
-        </details>
-        <details>
-          <summary>npm</summary>
-          <p>npm adalah package manager. package.json mencatat dependencies (dipakai aplikasi) dan devDependencies (alat pengembangan seperti TypeScript dan Vite). Semantic versioning MAJOR.MINOR.PATCH: ^1.2.3 boleh naik minor dan patch, ~1.2.3 hanya patch. Scripts: dev, build, preview, typecheck.</p>
-        </details>
-        <details>
-          <summary>TypeScript</summary>
-          <p>JavaScript dengan tipe data. Contoh di kode ini: primitive (string, number, boolean) di utils.ts, array Task[], interface Task, type alias dan union Status, Priority, Filter di types.ts, serta generics loadFromStorage&lt;T&gt; dan sortBy&lt;T&gt;.</p>
-        </details>
-        <details>
-          <summary>Vite</summary>
-          <p>Vite menyediakan dev server cepat (npm run dev) dan membuat hasil produksi di folder dist lewat npm run build. Opsi base diatur agar aplikasi berjalan di sub-path GitHub Pages.</p>
-        </details>
-        <details>
-          <summary>Environment Variables</summary>
-          <p>Konfigurasi disimpan di .env dan dibaca lewat import.meta.env.VITE_*. File .env tidak diunggah ke GitHub, sedangkan .env.example disertakan sebagai contoh. Variabel berawalan VITE_ ikut tertanam di hasil build dan bersifat publik, sehingga hanya berisi nilai non-rahasia (nama, versi, author). Password dan API key tidak boleh ditaruh di sini.</p>
-        </details>
-        <details>
-          <summary>Compiler, Transpiler, dan Bundler</summary>
-          <p>Compiler menerjemahkan kode ke bentuk lain dan memeriksa kesalahan (tsc memeriksa tipe). Transpiler mengubah sintaks antarbahasa pada level sejajar, misalnya TypeScript menjadi JavaScript yang bisa dibaca browser. Bundler menggabungkan banyak modul dan dependency menjadi sedikit file yang dioptimalkan; saat build, Vite melakukan ini ke folder dist.</p>
-        </details>
-      </section>
-    </main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas 1 - Website Utama</title>
+</head>
+<body>
+    <h1>Selamat Datang di Website Syahrul Adriansyah</h1>
+    <p>Silakan klik link di bawah ini untuk menuju ke Tugas 2:</p>
+    
+    <a href="Profil/" style="font-size: 18px; font-weight: bold;">👉 Lihat Halaman Profil Saya</a>
+</body>
 </html>
