@@ -1,0 +1,13 @@
+export default function ErrorMessage({ message, onRetry }) {
+  return (
+    <div className="state-box error" role="alert">
+      <h3>Terjadi kesalahan</h3>
+      <p>{message}</p>
+      {onRetry && (
+        <button className="btn" onClick={onRetry}>
+          Coba lagi
+        </button>
+      )}
+    </div>
+  );
+}
